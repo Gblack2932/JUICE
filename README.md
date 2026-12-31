@@ -101,3 +101,5 @@ One single self-contained HTML file — art, animation, sound, and all five song
 ---
 
 *A Ghetto Geekz game. Just Overtown.*
+
+Dec 31, 2026 — Music switch: the soundtrack playlist now has a simple Music On/Off switch in the controls bar and the MUSIC panel. Off freezes the track mid-song; On resumes where it stopped. Game sounds are unaffected, and Off stays Off when a new match starts.
