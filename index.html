@@ -2399,14 +2399,16 @@ var REAL_DEAL_B64="SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA/
   reset();
   draw();
 
-  function start(){
+  function start(silent){
     if(running) return;
     audioInit();
+    startAmbience();
+    if(!silent) plStartMusic();
     running = true;
     document.getElementById('startBtn').textContent = '● Playing…';
     if(!loopAlive){ loopAlive = true; requestAnimationFrame(step); }
   }
-  document.getElementById('startBtn').addEventListener('click', start);
+  document.getElementById('startBtn').addEventListener('click', function(){ start(); });
 
   /* Pause / resume — gameplay only: before a run starts (or after the
      level is clear) the button and the P / Esc keys simply do nothing.
@@ -2453,7 +2455,7 @@ var REAL_DEAL_B64="SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA/
     }
     if(e.code === 'ArrowLeft' || e.code === 'KeyA'){ keys.left = true; e.preventDefault(); }
     if(e.code === 'ArrowRight' || e.code === 'KeyD'){ keys.right = true; e.preventDefault(); }
-    if(e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW'){ keys.jump = true; if(!running) start(); e.preventDefault(); }
+    if(e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW'){ keys.jump = true; if(!running) start(true); e.preventDefault(); }
   });
   window.addEventListener('keyup', function(e){
     if(e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = false;
@@ -2463,7 +2465,7 @@ var REAL_DEAL_B64="SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA/
   /* touch */
   function bindHold(id, key){
     var el = document.getElementById(id);
-    function on(e){ e.preventDefault(); if(!running) start(); keys[key] = true; }
+    function on(e){ e.preventDefault(); if(!running) start(true); keys[key] = true; }
     function off(e){ e.preventDefault(); keys[key] = false; }
     el.addEventListener('pointerdown', on);
     el.addEventListener('pointerup', off);
@@ -2471,7 +2473,7 @@ var REAL_DEAL_B64="SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA/
     el.addEventListener('pointercancel', off);
   }
   bindHold('btnLeft','left'); bindHold('btnRight','right'); bindHold('btnJump','jump');
-  canvas.addEventListener('pointerdown', function(){ if(!running) start(); });
+  canvas.addEventListener('pointerdown', function(){ if(!running) start(true); });
 
   /* ---------- Sound — the music is Black's own soundtrack: five tracks
      by Hound Da GOD ("Str8 Ballin", "Colors" prod. by Audio Jones, "1992",
@@ -2544,7 +2546,17 @@ var REAL_DEAL_B64="SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA/
     /* Footsteps and effects feed the master gain directly, on top of
        the music (which has its own gain). No ambience bed — the songs
        carry the atmosphere. */
-    plStartMusic();
+  }
+
+  /* The street ambience (cars, sirens, far-off trains) stays silent until
+     the player actually starts the game: waking the audio context on a
+     first tap must not make a sound on its own. start() calls this on
+     every entry path — Start button, canvas tap, keys, touch controls —
+     and the flag keeps the street's event clock a one-time start. */
+  var ambienceOn = false;
+  function startAmbience(){
+    if(ambienceOn || !AC) return;
+    ambienceOn = true;
     var now = AC.currentTime;
     nextCarAt = now + 5 + Math.random() * 8;
     nextSirenAt = now + 30 + Math.random() * 35;
