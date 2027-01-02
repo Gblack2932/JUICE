@@ -3070,7 +3070,9 @@ var REAL_DEAL_B64="SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA/
 
   /* Black's polish (2027-01-01): the two things the player does most were
      silent — a jump and a tape grab now answer back. Short and era-true:
-     a springy blip up, and a cassette ka-chunk with a rewind chirp. */
+     a springy blip up, and a cassette ka-chunk with a rewind chirp.
+     Levels raised the same night at Black's call: the sounds present
+     like the music does — up front, keeping the player engaged. */
   function playJump(){
     if(!AC || muted) return;
     var t = AC.currentTime;
@@ -3080,7 +3082,7 @@ var REAL_DEAL_B64="SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA/
     var f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2400;
     var g = AC.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.075, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.24, t + 0.015);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
     o.connect(f); f.connect(g); g.connect(masterGain);
     o.start(t); o.stop(t + 0.15);
@@ -3093,7 +3095,7 @@ var REAL_DEAL_B64="SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA/
     var f = AC.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 0.9;
     var g = AC.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.22, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.42, t + 0.008);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
     src.connect(f); f.connect(g); g.connect(masterGain);
     src.start(t, Math.random() * 1.2); src.stop(t + 0.09);
@@ -3103,7 +3105,7 @@ var REAL_DEAL_B64="SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA/
     o.frequency.exponentialRampToValueAtTime(2100, t + 0.10);
     var og = AC.createGain();
     og.gain.setValueAtTime(0.0001, t + 0.02);
-    og.gain.exponentialRampToValueAtTime(0.06, t + 0.035);
+    og.gain.exponentialRampToValueAtTime(0.17, t + 0.035);
     og.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
     o.connect(og); og.connect(masterGain);
     o.start(t + 0.02); o.stop(t + 0.14);
