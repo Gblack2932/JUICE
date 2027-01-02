@@ -3261,15 +3261,11 @@ var REAL_DEAL_B64="SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA/
       s.async = true;
       here.parentNode.insertBefore(s, here);
     } else {
-      var p = document.createElement('p');
-      p.style.cssText = 'margin:0;color:#dddddd;';
-      var a = document.createElement('a');
-      a.href = 'https://gblack2932.github.io/JUICE/';
-      a.target = '_top';
-      a.style.cssText = 'color:#f5c518;font-weight:700;';
-      a.textContent = 'Open JUICE full screen to read and leave feedback \u2192';
-      p.appendChild(a);
-      here.parentNode.insertBefore(p, here);
+      /* Embedded in a shop: the game's zone stays purely the game.
+         The shop home pages carry their own Player Feedback block under
+         the animated pics (Black's placement ruling, 2027-01-01), so
+         this section hides itself inside shop frames. */
+      here.parentNode.style.display = 'none';
     }
   })();
   </script>
