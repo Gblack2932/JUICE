@@ -3232,43 +3232,5 @@ var REAL_DEAL_B64="SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA/
   setCrew(0);
 })();
 </script>
-<section id="gg-comments" style="max-width:900px;margin:28px auto;padding:20px 16px;background:#14100d;border:1px solid #3a2c1c;border-radius:12px;">
-  <h2 style="margin:0 0 6px;color:#f5c518;">Player Feedback</h2>
-  <p style="margin:0 0 14px;color:#dddddd;">Played JUICE? Tell us what worked, what felt off, and what to fix next. Comments post to the game's GitHub Discussions, so you will sign in with GitHub to comment.</p>
-  <script>
-  /* Player Feedback loader. Giscus refuses to load when this page is
-     embedded inside the shops (ERR_BLOCKED_BY_RESPONSE showed customers
-     an error box on both store pages — Black flagged complaints
-     2027-01-01). On the game's own page the comments load as before;
-     inside a shop frame we show a clean full-screen link instead. */
-  (function(){
-    var here = document.currentScript;
-    if (window.self === window.top) {
-      var s = document.createElement('script');
-      s.src = 'https://giscus.app/client.js';
-      s.setAttribute('data-repo', 'Gblack2932/JUICE');
-      s.setAttribute('data-repo-id', 'R_kgDOWjdwfg');
-      s.setAttribute('data-category', 'Comments');
-      s.setAttribute('data-category-id', 'DIC_kwDOWjdwfs4DO5G3');
-      s.setAttribute('data-mapping', 'pathname');
-      s.setAttribute('data-strict', '0');
-      s.setAttribute('data-reactions-enabled', '1');
-      s.setAttribute('data-emit-metadata', '0');
-      s.setAttribute('data-input-position', 'top');
-      s.setAttribute('data-theme', 'dark');
-      s.setAttribute('data-lang', 'en');
-      s.setAttribute('crossorigin', 'anonymous');
-      s.async = true;
-      here.parentNode.insertBefore(s, here);
-    } else {
-      /* Embedded in a shop: the game's zone stays purely the game.
-         The shop home pages carry their own Player Feedback block under
-         the animated pics (Black's placement ruling, 2027-01-01), so
-         this section hides itself inside shop frames. */
-      here.parentNode.style.display = 'none';
-    }
-  })();
-  </script>
-</section>
 </body>
 </html>
